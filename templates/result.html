@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日文翻譯結果</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .result-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .result-item h2 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+        .original {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .reading {
+            font-size: 16px;
+            color: #666;
+        }
+        .romaji {
+            font-size: 16px;
+            color: #007bff;
+            font-family: 'Courier New', monospace;
+        }
+        .char-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .char-table th, .char-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .char-table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .back-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+        .info {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>日文翻譯結果</h1>
+        
+        <div class="result-item">
+            <h2>原文</h2>
+            <div class="original">{{ text }}</div>
+        </div>
+        
+        <div class="result-item">
+            <h2>讀音（片假名）</h2>
+            <div class="reading">{{ reading }}</div>
+        </div>
+        
+        <div class="result-item">
+            <h2>羅馬拼音</h2>
+            <div class="romaji">{{ romaji }}</div>
+        </div>
+        
+        <div class="result-item">
+            <h2>字符對應表</h2>
+            <table class="char-table">
+                <thead>
+                    <tr>
+                        <th>原文</th>
+                        <th>讀音</th>
+                        <th>羅馬拼音</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for char in chars %}
+                    <tr>
+                        <td>{{ char.original }}</td>
+                        <td>{{ char.reading }}</td>
+                        <td>{{ char.romaji }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <a href="/" class="back-button">重新輸入</a>
+        
+        <div class="info">
+            <h3>說明：</h3>
+            <p>這個工具將您輸入的日文文字轉換為：</p>
+            <ul>
+                <li><strong>原文</strong>：您輸入的文字</li>
+                <li><strong>讀音</strong>：使用片假名表示的讀音</li>
+                <li><strong>羅馬拼音</strong>：日文的羅馬拼音表示法</li>
+                <li><strong>字符對應</strong>：每個字符的對應關係</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
